@@ -28,9 +28,19 @@ El usuario envía al administrador **sólo** el fichero `id_rsa.pub`. La privada
 
 ## 2. El administrador autoriza la clave (en el Drobo)
 
-```sh
-sudo sh /ruta/al/repo/scripts/drobo/alta-clave.sh <usuario> "ssh-ed25519 AAAA... nombre-drobo"
+La primera vez, copiar los scripts al Drobo (por ejemplo a tu home):
+
+```powershell
+scp -P 2222 scripts/drobo/*.sh <admin>@<IP_PUBLICA_O_DDNS>:~/
 ```
+
+Y después, por cada clave:
+
+```sh
+sudo sh ~/alta-clave.sh <usuario> "ssh-ed25519 AAAA... nombre-drobo"
+```
+
+> Si `sudo` no está en el `PATH`, usar la ruta de la DroboApp: `/mnt/DroboFS/Shares/DroboApps/sudo/bin/sudo`.
 
 El script crea `~/.ssh` si falta, añade la clave sin duplicarla y deja los permisos que OpenSSH exige (`700` en `.ssh`, `600` en `authorized_keys`, propietario el usuario). Si los permisos son más abiertos, `sshd` ignora el fichero en silencio y la conexión pide contraseña.
 
@@ -52,7 +62,7 @@ Si entra sin pedir contraseña, la clave funciona y ya se puede montar la unidad
 ## Baja de un portátil o persona
 
 ```sh
-sudo sh scripts/drobo/baja-clave.sh <usuario> <comentario-de-la-clave>
+sudo sh ~/baja-clave.sh <usuario> <comentario-de-la-clave>
 ```
 
 o editar `/mnt/DroboFS/home/<usuario>/.ssh/authorized_keys` y borrar la línea. Para una persona que se va, además se desactiva o elimina su usuario en Dashboard.

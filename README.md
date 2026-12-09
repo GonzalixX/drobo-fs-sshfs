@@ -1,6 +1,6 @@
 # Drobo FS → nube local del estudio
 
-Recuperación de un **Drobo FS** abandonado (NAS descatalogado, fabricante desaparecido, sin soporte ni software oficial) y su puesta en marcha como **unidad de red cifrada** en los portátiles Windows de un pequeño estudio de escritura familiar (5 usuarios).
+Recuperación de un **Drobo FS** de 2010 abandonado (NAS descatalogado; su fabricante se liquidó en 2023 y con él desaparecieron el soporte, las descargas y la web) y su puesta en marcha como **unidad de red cifrada** en los portátiles Windows de un pequeño estudio de escritura familiar (5 usuarios).
 
 El resultado final: cada persona abre el Explorador de archivos y ve una unidad `Z:` llamada *Proyectos* que se conecta sola al iniciar sesión, en la oficina o desde casa, sobre SSH con autenticación por clave.
 
@@ -43,8 +43,17 @@ docs/
   08-resolucion-de-problemas.md   Errores reales que aparecieron y su causa
   guia-usuario.md                 El entregable para el estudio (versión limpia)
 scripts/
-  windows/                        PowerShell para cada portátil
-  drobo/                          Shell (BusyBox/sh) para el Drobo
+  windows/                        PowerShell, en cada portátil
+    1-instalar-dependencias.ps1   WinFsp + SSHFS-Win (winget)
+    2-generar-clave.ps1           Clave ed25519 en ~/.ssh/id_rsa, .pub al portapapeles
+    3-montar-unidad.ps1           Unidad Z: persistente con nombre amigable (+ tarea de reconexión)
+    diagnostico.ps1               Revisa software, clave, red, login y ruta; no cambia nada
+    desmontar-unidad.ps1
+    desactivar-smb1.ps1
+  drobo/                          sh compatible con BusyBox, en el Drobo
+    alta-clave.sh / baja-clave.sh Gestión de authorized_keys con permisos correctos
+    endurecer-sshd.sh             Sólo clave pública; valida con sshd -t y restaura si falla
+    estado.sh                     Capacidad, apps, servicios, puertos y claves
 config/
   sshd_config.recomendado         Directivas de endurecimiento
   ssh_config.ejemplo              Alias "drobo" para el cliente OpenSSH de Windows
@@ -65,7 +74,7 @@ notepad config\drobo.config.ps1
 .\scripts\windows\2-generar-clave.ps1
 
 # 3) (Administrador, en el Drobo) autorizar la clave
-#    sudo sh scripts/drobo/alta-clave.sh <usuario> "<contenido de la .pub>"
+#    (copiados antes con scp, ver docs/04)  sudo sh ~/alta-clave.sh <usuario> "<contenido de la .pub>"
 
 # 4) Montar la unidad Z: con nombre "Proyectos" y reconexión al iniciar sesión
 .\scripts\windows\3-montar-unidad.ps1
@@ -83,6 +92,10 @@ Este repositorio **no** contiene IPs públicas, contraseñas ni claves. Los valo
 ## Herramientas
 
 Drobo Dashboard · DroboApps (OpenSSH, sudo, Dropbear) · BusyBox · OpenSSH para Windows · [WinFsp](https://github.com/winfsp/winfsp) · [SSHFS-Win](https://github.com/winfsp/sshfs-win) · PowerShell · router doméstico con NAT
+
+## Licencia
+
+[MIT](LICENSE).
 
 ---
 
