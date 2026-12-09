@@ -1,0 +1,19 @@
+# Parámetros reales (IP pública, usuarios)
+config/drobo.config.ps1
+
+# Entregable original en Word/PDF: contiene la IP pública del estudio.
+# La versión depurada está en docs/guia-usuario.md
+*.docx
+*.pdf
+~$*
+
+# Claves, por si acaso
+id_rsa
+id_rsa.pub
+id_ed25519*
+*.pem
+*.key
+authorized_keys
+
+*.bak.*
+Thumbs.db

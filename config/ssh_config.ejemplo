@@ -1,0 +1,19 @@
+# Copiar (o añadir) a %USERPROFILE%\.ssh\config en el portátil.
+# Permite escribir simplemente:  ssh drobo
+# (SSHFS-Win no lee este alias en la ruta UNC; es para la terminal.)
+
+Host drobo
+    HostName IP_PUBLICA_O_DDNS
+    Port 2222
+    User NOMBRE_USUARIO
+    IdentityFile ~/.ssh/id_rsa
+    IdentitiesOnly yes
+    ServerAliveInterval 30
+
+# Dentro de la oficina, si el router no hace NAT loopback
+Host drobo-lan
+    HostName 192.168.1.2
+    Port 22
+    User NOMBRE_USUARIO
+    IdentityFile ~/.ssh/id_rsa
+    IdentitiesOnly yes

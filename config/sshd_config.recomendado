@@ -1,0 +1,33 @@
+# Directivas de endurecimiento para el sshd de la DroboApp OpenSSH
+# (DroboApps/openssh/etc/sshd_config). Las aplica scripts/drobo/endurecer-sshd.sh.
+#
+# Activar SOLO cuando todas las personas entren ya con su clave.
+
+Port 22                                  # el router expone 2222 -> 22
+Protocol 2
+
+# Autenticación: sólo clave pública
+PubkeyAuthentication yes
+AuthorizedKeysFile .ssh/authorized_keys
+PasswordAuthentication no
+ChallengeResponseAuthentication no
+PermitEmptyPasswords no
+PermitRootLogin no
+StrictModes yes                          # exige permisos correctos en ~/.ssh
+
+# Limitar intentos y conexiones a medio abrir
+MaxAuthTries 3
+LoginGraceTime 30
+MaxStartups 10:30:60
+
+# Nada que no haga falta para SFTP
+X11Forwarding no
+AllowTcpForwarding no
+PermitTunnel no
+
+# Opcional: sólo estos usuarios pueden entrar
+# AllowUsers usuario1 usuario2 usuario3
+
+# SFTP (SSHFS-Win lo usa). La ruta depende del paquete; comprobar con:
+#   find /mnt/DroboFS/Shares/DroboApps/openssh -name sftp-server
+Subsystem sftp /mnt/DroboFS/Shares/DroboApps/openssh/libexec/sftp-server
